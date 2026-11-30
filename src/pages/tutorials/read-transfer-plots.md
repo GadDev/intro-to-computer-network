@@ -2,8 +2,8 @@
 layout: "../../layouts/StudyGuideLayout.astro"
 title: "How to read TCP and UDP transfer plots"
 description: "Read the axes, compare runs fairly, and defend a conclusion for each B1–B4 assignment figure."
-nextPath: "#assignment"
-nextLabel: "Return to the assignment"
+nextPath: "tutorials/experiment-evidence/"
+nextLabel: "Plan a transfer experiment"
 ---
 
 ## Start with a question
