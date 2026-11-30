@@ -1,0 +1,60 @@
+---
+import CourseLayout from "../../../layouts/CourseLayout.astro";
+const home = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const path = home + "tutorials/transport/";
+const lessons = [
+  [
+    "udp",
+    "UDP: Follow one datagram",
+    "Read a datagram's ports, length, and payload, then decide what silence tells you.",
+  ],
+  [
+    "tcp",
+    "TCP: Follow a stream of bytes",
+    "Trace a connection and predict which byte the receiver expects next.",
+  ],
+  [
+    "reliable-delivery",
+    "Reliable delivery: Recover a missing chunk",
+    "Compare recovery protocols and replay what happens when an ACK is lost.",
+  ],
+  [
+    "reassembly",
+    "Reassembly: Prove the file is right",
+    "Rebuild the same out-of-order arrivals two ways and compare their SHA-256.",
+  ],
+];
+---
+
+<CourseLayout
+  page="study-guide"
+  title="Transport Layer lessons | Computer Networks"
+  description="Study UDP, TCP, reliable delivery, and file reassembly with worked examples and packet exercises."
+>
+  <div class="intro lab-intro">
+    <h1>
+      Study the <span>Transport Layer</span>
+    </h1>
+    <p>
+      Start with a datagram, follow a TCP connection, then use what you learn to
+      recover and reassemble a file over UDP.
+    </p>
+  </div>
+  <section class="lab-section" aria-labelledby="transport-lessons">
+    <h2 id="transport-lessons">Choose a lesson</h2>
+    <ol class="lab-steps">
+      {lessons.map(([slug, title, detail]) => (
+        <li>
+          <a href={path + slug + "/"}>
+            <strong>{title}</strong>
+          </a>
+          <p>{detail}</p>
+        </li>
+      ))}
+    </ol>
+    <p>
+      Reading reference: James F. Kurose and Keith W. Ross,{" "}
+      <cite>Computer Networking: A Top-Down Approach</cite>, 9th ed., Chapter 3.
+    </p>
+  </section>
+</CourseLayout>

@@ -1,0 +1,108 @@
+---
+import ByteReader from "../../../components/ByteReader";
+import KnowledgeCheck from "../../../components/KnowledgeCheck.astro";
+import PacketStepper from "../../../components/PacketStepper.astro";
+import { tcpSteps } from "../../../components/packet-lessons";
+import StudyGuideLayout from "../../../layouts/StudyGuideLayout.astro";
+const home = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+---
+
+<StudyGuideLayout
+  frontmatter={{
+    title: "TCP: Follow a stream of bytes",
+    description:
+      "Trace connection setup, read sequence and acknowledgment numbers, and separate TCP delivery from file verification.",
+    collection: "transport",
+    nextPath: "tutorials/transport/reliable-delivery/",
+    nextLabel: "Next: Recover a missing chunk",
+  }}
+>
+  <section class="lab-section" aria-labelledby="tcp-trace">
+    <h2 id="tcp-trace">Open, send, and close</h2>
+    <ol class="lab-steps">
+      <li>
+        <strong>Open.</strong> The client sends SYN. The server returns SYN+ACK.
+        The client acknowledges the server's SYN. Each SYN consumes one sequence
+        number.
+      </li>
+      <li>
+        <strong>Send.</strong> In the{" "}
+        <a href={home + "labs/wireshark/#frame-guide"}>TCP sample capture</a>,
+        the client begins its five-byte <code>HELLO</code> at relative sequence
+        1. Those bytes occupy positions 1 through 5. An ACK means the receiver
+        is asking for the next byte at the end of its contiguous received range.
+      </li>
+      <li>
+        <strong>Close.</strong> A FIN finishes one sending direction. The other
+        side can continue to send until its own FIN. Check the direction of the
+        FIN and ACK rows in the sample. Some transfers combine a FIN and
+        acknowledgment in one segment.
+      </li>
+    </ol>
+    <KnowledgeCheck
+      id="tcp-follow-ack"
+      question="The five bytes at relative sequence 1 arrive in order. What acknowledgment number comes next?"
+      choices={[
+        {
+          label: "ACK 5",
+          feedback:
+            "Position 5 is the last byte already received. The acknowledgment number points to the next expected byte.",
+        },
+        {
+          label: "ACK 6",
+          correct: true,
+          feedback:
+            "The receiver has contiguous bytes 1 through 5 and expects byte 6. This acknowledges TCP receipt. The file program sends its own verdict.",
+        },
+      ]}
+    />
+    <h3>Replay recovery and close</h3>
+    <p>
+      The replay below illustrates a file transfer with a gap. The saved
+      Wireshark sample is a separate short message exchange. Use both to compare
+      the direction of each flag and the purpose of a reply.
+    </p>
+    <PacketStepper
+      label="TCP connection, missing bytes and close"
+      steps={tcpSteps}
+      sender="Client"
+      receiver="Server"
+    />
+  </section>
+  <section class="lab-section" aria-labelledby="tcp-read">
+    <h2 id="tcp-read">Read a stream in pieces</h2>
+    <p>
+      TCP gives the application ordered bytes. One read can return fewer bytes
+      than requested. In the lab, the file length tells the server when to stop
+      reading. The program retains each piece and asks for the remaining bytes.
+      An empty read before completion means the connection closed too soon.
+    </p>
+    <ByteReader client:visible />
+    <noscript>
+      <p>
+        Example reads return HE, LL, and O. The server combines them to get
+        HELLO.
+      </p>
+    </noscript>
+    <p>
+      <strong>What the verdict proves.</strong> A TCP ACK can arrive while the
+      file program is still reading or writing. In Part A, the receiver saves
+      the file, verifies its SHA-256 against the header, and sends its own
+      result. [PDF p. 2] [PDF p. 5]
+    </p>
+    <p>
+      <strong>Why the sender may wait.</strong> TCP uses round-trip time
+      estimates when setting a retransmission timeout. Flow control uses the
+      receiver's advertised window to limit outstanding data to what the
+      receiver can accept.
+    </p>
+  </section>
+  <p>
+    Reading: Kurose and Ross, 9th ed., §§3.5.1–3.5.6.{" "}
+    <a href="https://www.rfc-editor.org/rfc/rfc9293.html">TCP specification</a>{" "}
+    ·{" "}
+    <a href={home + "labs/tcp-file-transfer/#follow-bytes"}>
+      Run the public TCP lab
+    </a>
+  </p>
+</StudyGuideLayout>

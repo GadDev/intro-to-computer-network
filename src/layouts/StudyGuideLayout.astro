@@ -7,18 +7,22 @@ interface Props {
     description: string;
     nextPath: string;
     nextLabel: string;
-    collection?: "first-program";
+    collection?: "first-program" | "transport";
   };
 }
 const { title, description, nextPath, nextLabel, collection } =
   Astro.props.frontmatter;
 const home = import.meta.env.BASE_URL.replace(/\/?$/, "/");
-const collectionPath =
-  collection === "first-program" ? "tutorials/first-program/" : "#assignment";
-const collectionLabel =
-  collection === "first-program"
-    ? "First program tutorials"
-    : "Assignment guide";
+const collections = {
+  "first-program": {
+    path: "tutorials/first-program/",
+    label: "First program tutorials",
+  },
+  transport: { path: "tutorials/transport/", label: "Transport Layer lessons" },
+};
+const { path: collectionPath, label: collectionLabel } = collection
+  ? collections[collection]
+  : { path: "#assignment", label: "Assignment guide" };
 ---
 
 <CourseLayout

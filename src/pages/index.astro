@@ -79,6 +79,12 @@ const pythonLesson = `${home}labs/tcp-file-transfer/`;
         <a href="#network-path">Start with IP addresses, ports, and sockets</a>
       </p>
       <nav class="course-grid" aria-label="What to learn">
+        <a class="course-tile" href={home + "tutorials/transport/"}>
+          <strong>Transport Layer</strong>
+          <span>
+            Follow the bytes, recover a lost chunk, and verify the file
+          </span>
+        </a>
         <a class="course-tile" href="#tcp">
           <strong>TCP</strong>
           <span>Follow a reliable connection</span>
@@ -232,6 +238,11 @@ const pythonLesson = `${home}labs/tcp-file-transfer/`;
         },
       ]}
     />
+    <p>
+      <a href={home + "tutorials/transport/tcp/"}>
+        Follow a TCP stream in detail
+      </a>
+    </p>
     <div class="lesson-next">
       <div>
         <h3>Next lesson · UDP datagrams</h3>
@@ -336,6 +347,11 @@ const pythonLesson = `${home}labs/tcp-file-transfer/`;
         },
       ]}
     />
+    <p>
+      <a href={home + "tutorials/transport/udp/"}>
+        Follow a UDP datagram in detail
+      </a>
+    </p>
     <div class="lesson-next">
       <div>
         <h3>Next activity · Wireshark lab</h3>
