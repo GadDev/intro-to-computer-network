@@ -1,0 +1,104 @@
+---
+const host = "127.0.0.1";
+const listeningPort = 5001;
+const initialPort = 5002;
+---
+
+<section class="learning-island" aria-labelledby="port-practice">
+  <h2 id="port-practice" tabindex="-1">
+    Fix the client’s destination port
+  </h2>
+  <p>
+    In this simulation, the server listens for TCP connections at
+    <code>
+      {host}:{listeningPort}
+    </code>
+    . The client is on the same computer and starts with destination
+    <code>
+      {host}:{initialPort}
+    </code>
+    . Try the connection, then edit the port and try again.
+  </p>
+  <tcp-port-practice data-listening-port={listeningPort}>
+    <form hidden>
+      <label for="destination-tcp-port">Destination TCP port</label>
+      <div class="island-controls">
+        <input
+          id="destination-tcp-port"
+          name="port"
+          type="number"
+          min="1"
+          max="65535"
+          step="1"
+          value={initialPort}
+          required
+        />
+        <button type="submit" class="primary">
+          Try connection
+        </button>
+      </div>
+      <p class="island-status" role="status"></p>
+    </form>
+  </tcp-port-practice>
+  <details>
+    <summary>Check your explanation</summary>
+    <p>
+      The address <code>{host}</code> takes the connection back to this
+      computer. TCP port <code>{listeningPort}</code> identifies the server’s
+      listening socket. Changing the port sends the connection to that socket
+      while the destination computer stays the same.
+    </p>
+  </details>
+</section>
+
+<script>
+  class TcpPortPractice extends HTMLElement {
+    connectedCallback() {
+      const listeningPort = Number(this.dataset.listeningPort);
+      const form = this.querySelector("form")!;
+      const port = form.querySelector("input")!;
+      const result = form.querySelector<HTMLElement>('[role="status"]')!;
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        result.textContent =
+          port.valueAsNumber === listeningPort
+            ? "Connected. In your own words, what chose the computer and what chose the listening socket?"
+            : `Connection refused. No TCP server is listening on port ${port.valueAsNumber} in this simulation. Compare it with the server’s listening port.`;
+      });
+
+      form.addEventListener("input", () => {
+        result.textContent = "";
+      });
+
+      form.hidden = false;
+    }
+  }
+
+  customElements.define("tcp-port-practice", TcpPortPractice);
+</script>
+
+<style>
+  h2 {
+    margin-top: 0;
+  }
+
+  form {
+    margin-top: 0.85rem;
+  }
+
+  label {
+    font-weight: 700;
+  }
+
+  input {
+    width: 7rem;
+    min-height: 2.75rem;
+    padding-inline: 0.65rem;
+    border: 1px solid var(--control-edge);
+    border-radius: 0.55rem;
+    color: var(--text);
+    background: var(--background);
+    font: inherit;
+  }
+</style>
