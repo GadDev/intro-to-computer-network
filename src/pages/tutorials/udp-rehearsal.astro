@@ -1,0 +1,120 @@
+---
+import CourseLayout from "../../layouts/CourseLayout.astro";
+
+const home = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const agenda = [
+  [
+    "0:00–0:20",
+    "Show the ready receiver and your run settings.",
+    "Name the link, recovery scheme, loss and reorder settings, and the seed if you used a software emulator.",
+  ],
+  [
+    "0:20–1:10",
+    "Send once and point to one observed retry and one out-of-order arrival.",
+    "Give the sequence number at each event. Show the sender retry and receiver arrival evidence. The configured probabilities describe the setup.",
+  ],
+  [
+    "1:10–1:40",
+    "Show the original and reconstructed SHA-256 and the verdict.",
+    "Explain how the receiver put the bytes back in order and why the hashes verify the file.",
+  ],
+  [
+    "1:40–2:00",
+    "Connect the demo to one B3 or B4 figure.",
+    "State what this run illustrates and what your repeated measurements support.",
+  ],
+];
+---
+
+<CourseLayout
+  page="tcp-demo"
+  title="Rehearse your UDP demo | Computer Networks"
+  description="A two-minute UDP run sheet with an offline fallback and oral practice."
+>
+  <div class="intro lab-intro">
+    <h1>
+      Rehearse your <span>UDP demo</span>
+    </h1>
+    <p>
+      Use your own program and a small synthetic file. Show the recovery events,
+      verify the saved file, and prepare to explain one result.
+    </p>
+  </div>
+  <section class="lab-section" aria-labelledby="preflight">
+    <h2 id="preflight">Prepare the run and the backup</h2>
+    <ol class="lab-steps">
+      <li>
+        Use your documented impairment method. A local software emulator with a
+        fixed seed is one option. Rehearse the same settings twice and confirm
+        the trace shows both a retry and reordering. [PDF p. 5] [PDF p. 6]
+      </li>
+      <li>
+        Stage one console for the receiver and one for the sender. Keep the
+        retry, arrival order, and both SHA-256 values visible. Label any numbers
+        you use purely for illustration.
+      </li>
+      <li>
+        Record a successful run with the settings, events and hash verdict in
+        view. Save the video locally and add readable stills to the PDF slides
+        as a second fallback. [PDF p. 7]
+      </li>
+      <li>
+        Pick a cutoff in rehearsal. For example, if the receiver is unready or
+        the live run stalls for ten seconds, switch to the local recording and
+        continue narrating.
+      </li>
+    </ol>
+  </section>
+  <section class="lab-section" aria-labelledby="udp-run">
+    <h2 id="udp-run">Two-minute run sheet</h2>
+    <p>
+      The PDF suggests a UDP demo under loss and reordering with matching
+      hashes. [PDF p. 7]
+    </p>
+    <ol class="lab-steps">
+      {agenda.map(([time, show, explain]) => (
+        <li>
+          <h3>{time}</h3>
+          <p>
+            <strong>{show}</strong>
+          </p>
+          <p>{explain}</p>
+        </li>
+      ))}
+    </ol>
+    <p>
+      <a href={home + "#udp-recovery"}>
+        Rehearse the recovery explanation with the UDP animation
+      </a>
+    </p>
+  </section>
+  <section class="lab-section" aria-labelledby="talk-questions">
+    <h2 id="talk-questions">Practice the talk and Q&amp;A</h2>
+    <p>
+      Suggested timing for the 12-minute talk is 2 min design, 1 min TCP
+      baseline, 6 min B1–B4, 2 min demo, and 1 min takeaways. Reserve the final
+      3 minutes for questions and practice your teammate handoffs. [PDF p. 2]
+      [PDF p. 7]
+    </p>
+    <ul class="lab-steps">
+      <li>
+        <strong>How do you know you retried this chunk?</strong> Point to the
+        first send, the timer or retry event, and the retransmission with the
+        same sequence number.
+      </li>
+      <li>
+        <strong>How did you verify correct order?</strong> Identify the
+        receiver’s arrival sequence, explain placement, and show the compared
+        hashes.
+      </li>
+      <li>
+        <strong>Can we generalize from this demo?</strong> Describe one
+        controlled variable and distinguish this observation from a repeated
+        experiment with error bars. [PDF p. 6]
+      </li>
+    </ul>
+    <p>
+      <a href={home + "#assignment"}>Return to the assignment guide</a>
+    </p>
+  </section>
+</CourseLayout>
