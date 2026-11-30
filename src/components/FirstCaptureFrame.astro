@@ -1,0 +1,36 @@
+---
+interface Props {
+  protocol: "tcp" | "udp";
+  port: number;
+  frame: number;
+}
+
+const { protocol, port, frame } = Astro.props;
+const home = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const filename = `${protocol}-hello.pcap`;
+---
+
+<section class="lab-section" aria-labelledby="first-frame">
+  <div class="section-heading">
+    <h2 id="first-frame" tabindex="-1">
+      Read one frame
+    </h2>
+    <p>Start with frame {frame} from the sample. You can read it right here.</p>
+  </div>
+  <div class="note">
+    <slot />
+  </div>
+  <p>
+    To find the same frame in Wireshark, download and open
+    <code>{filename}</code>. Enter{" "}
+    <code>
+      {protocol}.port == {port}
+    </code>{" "}
+    in the display filter bar, press Enter, and select frame {frame}.
+  </p>
+  <div class="intro-links">
+    <a class="button primary" href={home + "captures/" + filename} download>
+      Download {filename}
+    </a>
+  </div>
+</section>

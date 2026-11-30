@@ -3,6 +3,7 @@ layout: "../../../layouts/StudyGuideLayout.astro"
 title: "When a UDP datagram is too big"
 description: "Calculate the payload that fits a path and explain why losing one IP fragment can lose the whole UDP datagram."
 collection: "reading-path"
+chapter: 4
 nextPath: "tutorials/transport/reassembly/"
 nextLabel: "Apply it · Reassemble and verify a file"
 ---

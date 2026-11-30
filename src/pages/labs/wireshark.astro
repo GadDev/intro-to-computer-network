@@ -1,4 +1,5 @@
 ---
+import FirstCaptureFrame from "../../components/FirstCaptureFrame.astro";
 import KnowledgeCheck from "../../components/KnowledgeCheck.astro";
 import LoopbackCapture from "../../components/LoopbackCapture.astro";
 import CourseLayout from "../../layouts/CourseLayout.astro";
@@ -80,12 +81,8 @@ const frames = [
       server. Find the handshake, the data, and the reply.
     </p>
     <div class="intro-links">
-      <a
-        class="button primary"
-        href={`${home}captures/tcp-hello.pcap`}
-        download
-      >
-        Download the sample capture
+      <a class="button primary" href="#first-frame">
+        Start with one frame
       </a>
       <a class="button" href="#frame-guide">
         Read the captured frames
@@ -98,6 +95,16 @@ const frames = [
       </a>
     </div>
   </div>
+
+  <FirstCaptureFrame protocol="tcp" port={5001} frame={4}>
+    <p>
+      <strong>From client to server.</strong> Source port <code>40000</code>,
+      destination port <code>5001</code>. Under{" "}
+      <strong>Transmission Control Protocol</strong>,{" "}
+      <strong>TCP Segment Len</strong> is <code>5</code>. Look for those five
+      payload bytes, <code>HELLO</code>, in the text column of Packet Bytes.
+    </p>
+  </FirstCaptureFrame>
 
   <section aria-labelledby="filters-heading" class="lab-section">
     <div class="section-heading">

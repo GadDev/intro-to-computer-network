@@ -8,9 +8,10 @@ interface Props {
     nextPath: string;
     nextLabel: string;
     collection?: "first-program" | "reading-path" | "transport";
+    chapter?: 1 | 2 | 3 | 4;
   };
 }
-const { title, description, nextPath, nextLabel, collection } =
+const { title, description, nextPath, nextLabel, collection, chapter } =
   Astro.props.frontmatter;
 const home = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const collections = {
@@ -27,6 +28,10 @@ const collections = {
 const { path: collectionPath, label: collectionLabel } = collection
   ? collections[collection]
   : { path: "#assignment", label: "Assignment guide" };
+const chapterPath =
+  collection === "reading-path" && chapter
+    ? `${collectionPath}#reading-chapter-${chapter}`
+    : collectionPath;
 ---
 
 <CourseLayout
@@ -35,7 +40,8 @@ const { path: collectionPath, label: collectionLabel } = collection
   description={description}
 >
   <div class="intro lab-intro">
-    <a class="eyebrow" href={home + collectionPath}>
+    <a class="eyebrow" href={home + chapterPath}>
+      {chapter && `Chapter ${chapter} · `}
       {collectionLabel}
     </a>
     <h1>{title}</h1>

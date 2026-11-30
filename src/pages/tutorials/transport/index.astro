@@ -9,14 +9,14 @@ const lessons = [
     "Read a datagram's ports, length, and payload, then decide what silence tells you.",
   ],
   [
-    "reliable-delivery",
-    "Reliable delivery: Recover a missing chunk",
-    "Compare recovery protocols and replay what happens when an ACK is lost.",
-  ],
-  [
     "tcp",
     "TCP: Follow a stream of bytes",
     "Trace a connection and predict which byte the receiver expects next.",
+  ],
+  [
+    "reliable-delivery",
+    "Reliable delivery: Recover a missing chunk",
+    "Compare recovery protocols and replay what happens when an ACK is lost.",
   ],
   [
     "reassembly",
@@ -36,8 +36,8 @@ const lessons = [
       Study the <span>Transport Layer</span>
     </h1>
     <p>
-      Follow a UDP datagram and learn how to recover a missing chunk. Then trace
-      TCP’s reliable byte stream and apply what you learned to file reassembly.
+      Compare TCP and UDP under the same loss, then follow each protocol in
+      detail.
     </p>
     <p>
       New to the transport layer? Start with
@@ -47,6 +47,56 @@ const lessons = [
       .
     </p>
   </div>
+  <section class="lab-section study-guide" aria-labelledby="predict-delivery">
+    <h2 id="predict-delivery">What reaches the app?</h2>
+    <p>
+      Imagine sending <code>HELLO</code> as three pieces on the network,
+      <code>HE</code>, <code>LL</code>, and <code>O</code>. The first and last
+      pieces arrive in that order, but <code>LL</code> goes missing. Before
+      anything is resent, what can the receiving program read with TCP? What can
+      it read with plain UDP if each piece is its own datagram?
+    </p>
+    <details>
+      <summary>Reveal the TCP and UDP outcomes</summary>
+      <table class="delivery-outcomes">
+        <caption>What the receiving program can read before a retry</caption>
+        <thead>
+          <tr>
+            <th scope="col">Protocol</th>
+            <th scope="col">Available to the program</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">
+              <a href={path + "tcp/"}>TCP</a>
+            </th>
+            <td>
+              <code>HE</code> is available. TCP holds the later <code>O</code>
+              behind the gap. Once the missing bytes arrive, the program can
+              read the full byte stream in order, across one or more reads.
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <a href={path + "udp/"}>UDP</a>
+            </th>
+            <td>
+              <code>HE</code> and <code>O</code> are available as separate
+              datagrams. An application that needs the whole file must add a way
+              to spot missing chunks and request or trigger a retry.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        A <strong>TCP ACK</strong> gives the next expected byte number. The
+        coursework’s <strong>UDP application ACK</strong> identifies a received
+        chunk. The <strong>file verdict</strong> comes from comparing the saved
+        file’s SHA-256 with the original’s. [PDF pp. 2–5]
+      </p>
+    </details>
+  </section>
   <section class="lab-section" aria-labelledby="transport-lessons">
     <h2 id="transport-lessons">Choose a lesson</h2>
     <ol class="lab-steps">
@@ -65,3 +115,13 @@ const lessons = [
     </p>
   </section>
 </CourseLayout>
+
+<style>
+  .delivery-outcomes {
+    table-layout: auto;
+  }
+
+  .delivery-outcomes th:first-child {
+    width: 5rem;
+  }
+</style>

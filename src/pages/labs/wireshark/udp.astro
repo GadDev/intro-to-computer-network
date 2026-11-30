@@ -1,4 +1,5 @@
 ---
+import FirstCaptureFrame from "../../../components/FirstCaptureFrame.astro";
 import KnowledgeCheck from "../../../components/KnowledgeCheck.astro";
 import LoopbackCapture from "../../../components/LoopbackCapture.astro";
 import CourseLayout from "../../../layouts/CourseLayout.astro";
@@ -48,12 +49,8 @@ const frames = [
       chose to send and the message it received without replying.
     </p>
     <div class="intro-links">
-      <a
-        class="button primary"
-        href={home + "captures/udp-hello.pcap"}
-        download
-      >
-        Download the UDP capture
+      <a class="button primary" href="#first-frame">
+        Start with one frame
       </a>
       <a class="button" href="#live-capture">
         Capture your own UDP traffic
@@ -63,6 +60,16 @@ const frames = [
       </a>
     </div>
   </div>
+
+  <FirstCaptureFrame protocol="udp" port={5002} frame={1}>
+    <p>
+      <strong>From client to server.</strong> Source port <code>40001</code>,
+      destination port <code>5002</code>. Under{" "}
+      <strong>User Datagram Protocol</strong>,<strong>Length</strong> is{" "}
+      <code>12</code>. Eight bytes belong to the UDP header. The other four
+      spell <code>PING</code> in Packet Bytes.
+    </p>
+  </FirstCaptureFrame>
 
   <section class="lab-section" aria-labelledby="udp-open">
     <div class="section-heading">

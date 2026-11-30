@@ -3,6 +3,7 @@ layout: "../../../layouts/StudyGuideLayout.astro"
 title: "How data reaches the right socket"
 description: "Read port numbers in a capture and explain how multiple applications can share one host."
 collection: "reading-path"
+chapter: 3
 nextPath: "tutorials/transport/udp/"
 nextLabel: "Next · Follow a UDP datagram"
 ---

@@ -3,6 +3,7 @@ layout: "../../../layouts/StudyGuideLayout.astro"
 title: "Delay, loss, and throughput"
 description: "Tell the difference between a slow packet, a dropped packet, and a slow file transfer."
 collection: "reading-path"
+chapter: 1
 nextPath: "tutorials/reading-path/protocol-layers/"
 nextLabel: "Next · Protocol layers"
 ---
