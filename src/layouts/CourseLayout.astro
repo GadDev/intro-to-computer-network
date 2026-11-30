@@ -6,7 +6,8 @@ import "../styles/editorial.css";
 interface Props {
   title: string;
   description: string;
-  page: "course" | "wireshark" | "tcp-file-transfer" | "tcp-demo";
+  page:
+    "course" | "wireshark" | "tcp-file-transfer" | "tcp-demo" | "study-guide";
 }
 
 const { title, description, page } = Astro.props;
@@ -150,6 +151,7 @@ const year = new Date().getFullYear().toString();
         <a href={`${course}#assignment`}>Assignment</a>
         <a href={`${course}#glossary`}>Glossary</a>
         <a href={demo}>Demo tutorials</a>
+        <a href={home + "tutorials/first-program/"}>First programs</a>
       </nav>
       <nav aria-label="Protocol references">
         <a href="https://www.rfc-editor.org/rfc/rfc9293.html">

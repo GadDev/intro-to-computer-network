@@ -1,0 +1,48 @@
+---
+import CourseLayout from "../../layouts/CourseLayout.astro";
+const home = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const guides = [
+  [
+    "python",
+    "Python",
+    "Run a script, create a project environment with uv, and install a library.",
+  ],
+  ["go", "Go", "Compile a program, create a module, and add a dependency."],
+  ["rust", "Rust", "Build and run a program with Cargo, then install a crate."],
+];
+---
+
+<CourseLayout
+  page="study-guide"
+  title="First program tutorials | Computer Networks"
+  description="Learn to run your first Python, Go, or Rust program before exploring network transfers."
+>
+  <div class="intro lab-intro">
+    <h1>
+      Run your <span>first program</span>
+    </h1>
+    <p>
+      Start with Python if you want to run the course’s TCP lab. The Go and Rust
+      guides show how compiled languages organize a project and its
+      dependencies.
+    </p>
+    <div class="intro-links">
+      <a class="button primary" href={home + "tutorials/first-program/python/"}>
+        Start with Python
+      </a>
+    </div>
+  </div>
+  <section class="lab-section" aria-labelledby="languages">
+    <h2 id="languages">Choose a language</h2>
+    <ul class="lab-steps">
+      {guides.map(([slug, title, description]) => (
+        <li>
+          <a href={home + "tutorials/first-program/" + slug + "/"}>
+            <strong>{title}</strong>
+          </a>
+          <p>{description}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+</CourseLayout>
