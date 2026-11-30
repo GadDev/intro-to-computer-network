@@ -1,0 +1,167 @@
+---
+import CourseLayout from "../../layouts/CourseLayout.astro";
+
+const home = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const questions = [
+  [
+    "Both programs are on one computer. The server is waiting at 127.0.0.1:5001. The client uses 127.0.0.1:5002. What should you change?",
+    "Change the destination port to 5001. Verify the actual listener has started. The loopback IP is already correct for a same-machine demo.",
+  ],
+  [
+    "Predict the next two packets after a TCP SYN in a successful setup. Later, the client sends FIN. Can the server still send data?",
+    "SYN+ACK from the server, then ACK from the client. FIN ends the client’s sending direction. The server can still send on its open direction. RFC 9293 3.5–3.6",
+  ],
+  [
+    "HELLO starts at relative Seq 1 and arrives in order. What ACK would you expect? Does that prove the file was saved?",
+    "ACK 6 indicates the next expected sequence number. The application-level verdict is the evidence about the saved file’s hash. [PDF p. 2] RFC 9293 3.4",
+  ],
+  [
+    "The app expects five bytes. Its first recv(5) returns HE. What should happen next?",
+    "Preserve the two bytes and read for the remaining three. EOF before the full count means the transfer is incomplete. The header and payload can arrive across multiple reads. [PDF p. 2]",
+  ],
+  [
+    "The sender’s UDP trace shows BYE and no reply. Does that prove loss? Which field tells you UDP payload size?",
+    "It proves only that there is no reply in that capture. The practice receiver actually logs BYE and intentionally stays silent. UDP Length includes eight header bytes, so Length 11 means a three-byte payload. RFC 768",
+  ],
+  [
+    "The Docker client uses localhost while both containers are on the same user-defined bridge. The server listens on 0.0.0.0. Why can the client fail?",
+    "localhost points to the client container’s own network namespace. Dial the server container name and its port on the shared bridge. Publishing is useful if the host itself needs to connect. Docker bridge driver",
+  ],
+  [
+    "The path fits 1472 bytes of UDP payload. Would a 1472-byte file chunk plus an 11-byte application header fit?",
+    "The total UDP payload is 1483. It exceeds the budget by 11. Under the stated assumptions the largest fitting file chunk is 1461 bytes. [PDF p. 3]",
+  ],
+  [
+    "B2 loss improves after you add a delay, while throughput falls. Can both be true? What could show actual queue overflow?",
+    "Yes. A pause can reduce pressure on the receive queue and lower the send rate. A buffer/queue counter or controlled buffer comparison strengthens the overflow claim. Record the buffer size, with recovery off, and distinguish measured evidence from a theory. [PDF p. 3] [PDF p. 6]",
+  ],
+  [
+    "Selective Repeat delivers chunk 2 and its ACK disappears. Predict one plausible recovery path.",
+    "The sender’s timer can expire and cause a retransmit. The receiver detects the duplicate, avoids another write and can acknowledge again. The retry limit bounds the run if the peer disappears. [PDF p. 4]",
+  ],
+  [
+    "Chunks A, C, B arrive and each CRC32 check passes. The output length matches. Why might SHA-256 still fail, and what comparison tests that cause?",
+    "Arrival-order append can write ACB instead of ABC. Compare arrival-ordered and sequence-ordered reconstruction against the same original using the same input trace or equivalent controlled runs. Report both verdicts. [PDF p. 4] [PDF p. 5]",
+  ],
+];
+const oralQuestions = [
+  [
+    "Walk me from the TCP client’s first connection to the final verdict.",
+    "Where do you handle a short read or EOF?",
+    "Header with filename, size and SHA-256, streaming/exact reads, clean failure, separate output file, hash of the saved copy and application verdict. Point to the implementation. [PDF p. 2] [PDF p. 5]",
+  ],
+  [
+    "Point at the ACK in this trace. What can you prove with it?",
+    "How would you prove the file was saved correctly?",
+    "Identify sender, direction, expected next byte, independent hash comparison and what the application reply means. [PDF p. 2] [PDF p. 5]",
+  ],
+  [
+    "Explain your B1 curve in one sentence.",
+    "Which test of MTU or fragmentation would change your interpretation?",
+    "Identify axes, conditions, observed values and variance, overhead hypothesis, actual path limits, and why loopback and Ethernet may differ. [PDF p. 3] [PDF p. 6]",
+  ],
+  [
+    "How do you know the B2 loss is from the receiver queue?",
+    "How would you distinguish queue loss from deliberate emulator loss?",
+    "Recovery state, measured buffer size, controlled comparison, receiver or OS evidence if available, and honest limits if you only have loss/throughput curves. [PDF p. 3] [PDF p. 6]",
+  ],
+  [
+    "Why did you choose your B3 scheme and timeout?",
+    "What if an ACK is lost, or a peer disappears?",
+    "A comparison with an alternative, how timers trigger retry, duplicate handling, CRC32, finite retries, and measured effects on retransmissions and throughput. [PDF p. 4]",
+  ],
+  [
+    "Show me reordering caused the B4 hash mismatch.",
+    "How could a packet appear in Wireshark and still be counted as dropped by your receiver?",
+    "Same arrival sequence or well-controlled trials, changed offset/order, both hashes, evidence of the actual arrival order and the distinction between the capture point and an in-process emulator. [PDF p. 4] [PDF p. 5] [PDF p. 6]",
+  ],
+  [
+    "What bytes and time window go into your throughput?",
+    "What changes if you discard failed runs or compare different timing boundaries?",
+    "Explicit payload numerator, denominator window and unit, comparable settings or a qualification, full failure accounting, repeated runs and meaning of the error bars. [PDF p. 2] [PDF p. 5] [PDF p. 6]",
+  ],
+  [
+    "When would you pick UDP over TCP?",
+    "How does your answer change for a latency-sensitive stream and an exact file copy?",
+    "State the workload’s constraints, explain the application work UDP shifts to you, and distinguish an observed result from theory. Use end-to-end integrity for the exact-file case. [PDF p. 4] [PDF p. 5] [PDF p. 7]",
+  ],
+];
+---
+
+<CourseLayout
+  page="tcp-demo"
+  title="TCP and UDP readiness practice | Computer Networks"
+  description="Predict packet events, diagnose transfer failures, and defend your results before seeing the feedback."
+>
+  <div class="intro lab-intro">
+    <h1>
+      Check your <span>transport knowledge</span>
+    </h1>
+    <p>
+      Answer in your own words before opening the feedback. For oral practice,
+      say your answer aloud in 20–30 seconds, then use the follow-up to test
+      your reasoning.
+    </p>
+    <div class="intro-links">
+      <a class="button" href={home + "labs/wireshark/"}>
+        Open the TCP capture lab
+      </a>
+      <a class="button" href={home + "labs/wireshark/udp/"}>
+        Open the UDP capture lab
+      </a>
+    </div>
+  </div>
+
+  <section class="lab-section" aria-labelledby="practice-questions">
+    <div class="section-heading">
+      <h2 id="practice-questions">Ten written practice questions</h2>
+      <p>
+        Write or say a short answer first. The numbers in these practice cases
+        are illustrative.
+      </p>
+    </div>
+    <ol class="lab-steps">
+      {questions.map(([question, feedback]) => (
+        <li>
+          <p>
+            <strong>{question}</strong>
+          </p>
+          <details>
+            <summary>Show feedback</summary>
+            <p>{feedback}</p>
+          </details>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="lab-section" aria-labelledby="oral-questions">
+    <div class="section-heading">
+      <h2 id="oral-questions">Eight professor-style prompts</h2>
+      <p>
+        Use your own figure, trace, or code during rehearsal. Give a concrete
+        observation and explain its limit.
+      </p>
+    </div>
+    <ol class="lab-steps">
+      {oralQuestions.map(([question, followUp, strongAnswer]) => (
+        <li>
+          <p>
+            <strong>{question}</strong>
+          </p>
+          <details>
+            <summary>Show the follow-up</summary>
+            <p>{followUp}</p>
+          </details>
+          <details>
+            <summary>Show what makes a strong answer</summary>
+            <p>{strongAnswer}</p>
+          </details>
+        </li>
+      ))}
+    </ol>
+    <p>
+      <a href={home + "#assignment"}>Return to the assignment guide</a>
+    </p>
+  </section>
+</CourseLayout>
