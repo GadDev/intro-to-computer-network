@@ -3,6 +3,7 @@ import KnowledgeCheck from "./KnowledgeCheck.astro";
 import PacketStepper from "./PacketStepper.astro";
 import { protocols, reliabilityLesson } from "./reliability-lesson";
 
+const home = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const rows = [
   { label: "Packets in flight", key: "inFlight" },
   { label: "Out-of-order arrivals", key: "receiver" },
@@ -108,14 +109,20 @@ const rows = [
     ]}
   />
 
+  <p>
+    <a href={home + "tutorials/transport/reliable-delivery/"}>
+      Replay a lost ACK and a retry limit
+    </a>
+  </p>
+
   <div class="lesson note">
     <h3>How this connects to TCP and UDP</h3>
     <p>
       TCP sends <a href="#cumulative-ack">cumulative ACKs</a> for its byte
       stream. When Selective Acknowledgment (SACK) is negotiated, it can also
       report ranges received beyond a gap. That resembles Selective Repeat’s
-      treatment of out-of-order data. UDP leaves recovery to the application. In
-      this coursework, the application uses Selective Repeat. [PDF p. 4]
+      treatment of out-of-order data. UDP leaves recovery to the application.
+      The assignment lets you choose and justify a recovery scheme. [PDF p. 4]
     </p>
     <p>
       <a href="https://www.rfc-editor.org/rfc/rfc9293.html#section-3.4">

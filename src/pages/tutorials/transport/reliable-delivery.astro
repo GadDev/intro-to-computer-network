@@ -1,0 +1,177 @@
+---
+import KnowledgeCheck from "../../../components/KnowledgeCheck.astro";
+import PacketStepper from "../../../components/PacketStepper.astro";
+import type { PacketStep } from "../../../components/packet-lessons";
+import StudyGuideLayout from "../../../layouts/StudyGuideLayout.astro";
+const home = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+
+const lostAck: PacketStep[] = [
+  {
+    title: "The receiver stores chunk 5",
+    detail:
+      "The first DATA #5 arrives intact. The receiver writes it into its file slot and marks it as received.",
+    label: "DATA 5",
+    tone: "data",
+    from: 12,
+    to: 88,
+    receiver: "Chunk 5 stored once",
+  },
+  {
+    title: "The acknowledgment is lost",
+    detail:
+      "The receiver sends ACK #5, but it never reaches the sender. From silence alone the sender cannot tell whether DATA or its ACK was lost.",
+    label: "ACK 5 lost",
+    tone: "loss",
+    from: 88,
+    to: 55,
+    receiver: "Chunk 5 remains stored",
+  },
+  {
+    title: "The sender's timer expires",
+    detail:
+      "This Selective Repeat example has one retry available for chunk 5. The sender resends the same chunk number and starts another wait.",
+    label: "Retry DATA 5",
+    tone: "data",
+    from: 12,
+    to: 88,
+    receiver: "A duplicate of chunk 5 arrives",
+  },
+  {
+    title: "The receiver recognizes the duplicate",
+    detail:
+      "It keeps the original bytes and sends ACK #5 again. It does not append a second copy of the chunk.",
+    label: "ACK 5",
+    tone: "ack",
+    from: 88,
+    to: 12,
+    receiver: "Chunk 5 stored exactly once",
+  },
+  {
+    title: "The retry is confirmed",
+    detail:
+      "The ACK reaches the sender, which stops waiting for chunk 5. The application still needs its separate end-to-end file verdict.",
+    label: "Confirmed",
+    tone: "neutral",
+    from: 12,
+    to: 12,
+    receiver: "No duplicate file bytes",
+  },
+];
+const exhausted: PacketStep[] = [
+  ...lostAck.slice(0, 3),
+  {
+    title: "The repeat acknowledgment is lost too",
+    detail:
+      "The receiver still recognizes the duplicate and sends ACK #5 again. The sender still hears nothing.",
+    label: "ACK 5 lost",
+    tone: "loss",
+    from: 88,
+    to: 55,
+    receiver: "Chunk 5 already stored",
+  },
+  {
+    title: "The final wait expires",
+    detail:
+      "With one retransmission allowed, the sender has used its budget. It reports the chunk as unconfirmed and ends this attempt without sending a third copy.",
+    label: "Unconfirmed",
+    tone: "neutral",
+    from: 12,
+    to: 12,
+    receiver: "Chunk 5 may already be present",
+  },
+];
+---
+
+<StudyGuideLayout
+  frontmatter={{
+    title: "Reliable delivery: Recover a missing chunk",
+    description:
+      "Compare retry strategies, then see why a lost ACK can create a duplicate even when the data got through.",
+    collection: "transport",
+    nextPath: "tutorials/transport/reassembly/",
+    nextLabel: "Next: Reassemble and verify the file",
+  }}
+>
+  <section class="lab-section" aria-labelledby="recovery-strategies">
+    <h2 id="recovery-strategies">Compare three strategies</h2>
+    <p>
+      Use the <a href={home + "#reliability"}>existing packet 5 replays</a> to
+      compare the same lost data chunk. These are textbook models. Part B3 asks
+      you to choose and justify a strategy, detect corrupt and duplicate chunks,
+      and stop cleanly after a retry limit. [PDF p. 4]
+    </p>
+    <ul class="lab-steps">
+      <li>
+        <strong>Stop-and-Wait.</strong> Send one chunk and wait for its ACK.
+        When the timer expires, retry that chunk. A sequence number lets the
+        receiver distinguish a repeat from new data.
+      </li>
+      <li>
+        <strong>Go-Back-N.</strong> Send several chunks before waiting. The
+        receiver in this model discards out-of-order chunks and acknowledges
+        progress in order. When the oldest outstanding chunk times out, the
+        sender resends it and the later outstanding chunks.
+      </li>
+      <li>
+        <strong>Selective Repeat.</strong> Send several chunks and track their
+        confirmations separately. The receiver can keep later arrivals while
+        waiting for a gap. The sender retries the still-unconfirmed chunk in
+        this example.
+      </li>
+    </ul>
+  </section>
+  <section class="lab-section" aria-labelledby="lost-ack">
+    <h2 id="lost-ack">What if the ACK goes missing?</h2>
+    <p>
+      Chunk 5 reached the receiver, but the sender never got the ACK. Predict
+      what each side will do before you step through the replay. The one-retry
+      limit used here is a teaching choice.
+    </p>
+    <KnowledgeCheck
+      id="predict-lost-ack"
+      question="What should happen when the sender's timer expires?"
+      choices={[
+        {
+          label:
+            "Resend chunk 5. The receiver recognizes it, keeps one copy, and acknowledges it again.",
+          correct: true,
+          feedback:
+            "A timeout signals missing confirmation. The receiver needs duplicate detection because the original data may already be saved.",
+        },
+        {
+          label: "Send chunk 5 again and append both copies to the file.",
+          feedback:
+            "That would change the file. Identify the duplicate by its sequence number and keep one copy.",
+        },
+      ]}
+    />
+    <h3>The repeated ACK reaches the sender</h3>
+    <PacketStepper label="Lost ACK and duplicate recovery" steps={lostAck} />
+    <h3>The repeated ACK is lost too</h3>
+    <PacketStepper label="Retry limit reached" steps={exhausted} />
+    <KnowledgeCheck
+      id="predict-retry-end"
+      question="One retry is allowed. Both ACKs go missing. What does the sender know after the final wait?"
+      choices={[
+        {
+          label: "It cannot confirm delivery and must end the attempt.",
+          correct: true,
+          feedback:
+            "The receiver may already have the chunk. The timeout and retry cap give the sender a termination rule.",
+        },
+        {
+          label: "It knows the receiver never stored the chunk.",
+          feedback:
+            "A lost ACK can hide a successful arrival. Look at both endpoints' logs to distinguish those events.",
+        },
+      ]}
+    />
+  </section>
+  <p>
+    Reading: Kurose and Ross, 9th ed., §§3.4.1–3.4.4.{" "}
+    <a href={home + "tutorials/experiment-evidence/"}>
+      Choose evidence for a B3 experiment
+    </a>
+    .
+  </p>
+</StudyGuideLayout>
