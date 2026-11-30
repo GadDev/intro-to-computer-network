@@ -1,0 +1,49 @@
+---
+import CourseLayout from "./CourseLayout.astro";
+
+interface Props {
+  frontmatter: {
+    title: string;
+    description: string;
+    nextPath: string;
+    nextLabel: string;
+    collection?: "first-program";
+  };
+}
+const { title, description, nextPath, nextLabel, collection } =
+  Astro.props.frontmatter;
+const home = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const collectionPath =
+  collection === "first-program" ? "tutorials/first-program/" : "#assignment";
+const collectionLabel =
+  collection === "first-program"
+    ? "First program tutorials"
+    : "Assignment guide";
+---
+
+<CourseLayout
+  page="study-guide"
+  title={title + " | Computer Networks"}
+  description={description}
+>
+  <div class="intro lab-intro">
+    <a class="eyebrow" href={home + collectionPath}>
+      {collectionLabel}
+    </a>
+    <h1>{title}</h1>
+    <p>{description}</p>
+  </div>
+  <article class="study-guide">
+    <slot />
+  </article>
+  <div class="lesson-next">
+    <a class="button primary" href={home + nextPath}>
+      {nextLabel}
+    </a>
+    {collection && (
+      <a class="button" href={home + collectionPath}>
+        {collectionLabel}
+      </a>
+    )}
+  </div>
+</CourseLayout>

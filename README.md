@@ -10,6 +10,8 @@ The Python lab at `/labs/tcp-file-transfer/` walks through a local transfer usin
 
 The demo series at `/tutorials/tcp-demo/` links to separate guides for a two-minute rehearsal, a phone-hotspot transfer, Docker, a client dashboard, and a private remote server.
 
+The first-program guides at `/tutorials/first-program/` cover Python, Go, and Rust. The assignment area links to `/tutorials/read-transfer-plots/` for practice reading the B1–B4 figures.
+
 The reliability comparison uses the [component catalog pattern](https://daily-ai-pulse-db253.web.app/guides/generative-ui-architecture-map/). A typed local lesson specification lists the comparison table and packet replays. Astro renders those approved components at build time. The lesson has no runtime model dependency and works offline.
 
 ## Run locally

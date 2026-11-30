@@ -717,3 +717,51 @@ footer {
   padding-block: 1.4rem 2rem;
   font-size: 0.9rem;
 }
+
+.study-guide {
+  max-width: 72ch;
+  overflow-wrap: anywhere;
+}
+
+.study-guide h2 {
+  margin-block: 2.5rem 0.75rem;
+}
+
+.study-guide h3 {
+  margin-block: 1.5rem 0.5rem;
+}
+
+.study-guide p + p {
+  margin-top: 1rem;
+}
+
+.study-guide a {
+  color: var(--blue);
+}
+
+.study-guide pre {
+  overflow-x: auto;
+  padding: 0.9rem 1rem;
+}
+
+.study-guide table {
+  width: 100%;
+  margin-block: 1rem;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.study-guide :is(th, td) {
+  padding: 0.4rem;
+  border: 1px solid var(--edge);
+  text-align: left;
+  vertical-align: top;
+}
+
+.study-guide img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-block: 1rem 0.5rem;
+  border: 1px solid var(--edge);
+}

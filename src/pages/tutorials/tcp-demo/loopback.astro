@@ -1,5 +1,6 @@
 ---
 import DemoLessonLayout from "../../../layouts/DemoLessonLayout.astro";
+const home = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const createFile =
   'python3 -c \'from pathlib import Path; Path("hello.txt").write_bytes(b"HELLO")\'';
 ---
@@ -17,8 +18,12 @@ const createFile =
       </h2>
       <p>
         Save the two scripts in a fresh folder and open two terminals in that
-        folder. You need Python 3. The server defaults to loopback (
-        <code>127.0.0.1</code>), so the demonstration works with Wi-Fi off.
+        folder.{" "}
+        <a href={home + "tutorials/first-program/python/"}>Set up Python</a>
+        if you need help preparing both terminals. On Windows, use the launcher
+        you verified instead of <code>python3</code>. The server defaults to
+        loopback (<code>127.0.0.1</code>), so the demonstration works with Wi-Fi
+        off.
       </p>
     </div>
     <ol class="lab-steps">
