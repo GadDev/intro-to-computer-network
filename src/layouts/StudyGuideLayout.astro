@@ -7,7 +7,7 @@ interface Props {
     description: string;
     nextPath: string;
     nextLabel: string;
-    collection?: "first-program" | "transport";
+    collection?: "first-program" | "reading-path" | "transport";
   };
 }
 const { title, description, nextPath, nextLabel, collection } =
@@ -17,6 +17,10 @@ const collections = {
   "first-program": {
     path: "tutorials/first-program/",
     label: "First program tutorials",
+  },
+  "reading-path": {
+    path: "tutorials/reading-path/",
+    label: "Textbook reading path",
   },
   transport: { path: "tutorials/transport/", label: "Transport Layer lessons" },
 };

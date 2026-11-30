@@ -13,8 +13,8 @@ const home = import.meta.env.BASE_URL.replace(/\/?$/, "/");
     description:
       "Trace connection setup, read sequence and acknowledgment numbers, and separate TCP delivery from file verification.",
     collection: "transport",
-    nextPath: "tutorials/transport/reliable-delivery/",
-    nextLabel: "Next: Recover a missing chunk",
+    nextPath: "tutorials/reading-path/congestion-control/",
+    nextLabel: "Next · See how TCP responds to congestion",
   }}
 >
   <section class="lab-section" aria-labelledby="tcp-trace">
@@ -91,10 +91,12 @@ const home = import.meta.env.BASE_URL.replace(/\/?$/, "/");
       result. [PDF p. 2] [PDF p. 5]
     </p>
     <p>
-      <strong>Why the sender may wait.</strong> TCP uses round-trip time
-      estimates when setting a retransmission timeout. Flow control uses the
-      receiver's advertised window to limit outstanding data to what the
-      receiver can accept.
+      <strong>Why the sender may wait.</strong> If a segment goes out at 10 ms
+      and its ACK arrives at 42 ms, that sample round-trip time (RTT) is 32 ms.
+      TCP smooths its RTT samples and allows for variation when it sets a
+      retransmission timeout. If the timer expires, TCP can send outstanding
+      data again. A different limit comes from flow control. The receiver
+      advertises a window based on how much more data it can accept.
     </p>
   </section>
   <p>

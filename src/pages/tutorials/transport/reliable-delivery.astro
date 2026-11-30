@@ -88,8 +88,8 @@ const exhausted: PacketStep[] = [
     description:
       "Compare retry strategies, then see why a lost ACK can create a duplicate even when the data got through.",
     collection: "transport",
-    nextPath: "tutorials/transport/reassembly/",
-    nextLabel: "Next: Reassemble and verify the file",
+    nextPath: "tutorials/transport/tcp/",
+    nextLabel: "Next · Follow a TCP stream",
   }}
 >
   <section class="lab-section" aria-labelledby="recovery-strategies">
@@ -167,6 +167,13 @@ const exhausted: PacketStep[] = [
       ]}
     />
   </section>
+  <p>
+    For a UDP file-transfer exercise, see
+    <a href={home + "tutorials/transport/reassembly/"}>
+      how the receiver reassembles and verifies a file
+    </a>
+    .
+  </p>
   <p>
     Reading: Kurose and Ross, 9th ed., §§3.4.1–3.4.4.{" "}
     <a href={home + "tutorials/experiment-evidence/"}>
