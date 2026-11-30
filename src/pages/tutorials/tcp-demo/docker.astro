@@ -1,20 +1,29 @@
 ---
 import DemoLessonLayout from "../../../layouts/DemoLessonLayout.astro";
-const createFile =
-  'python3 -c \'from pathlib import Path; Path("hello.txt").write_bytes(b"HELLO")\'';
-const dockerServer =
-  "docker run --rm --name tcp-demo-server --network tcp-demo \\\n" +
-  '  --mount "type=bind,src=$PWD,dst=/lesson" -w /lesson python:3.12-slim \\\n' +
-  "  python -u server.py --host 0.0.0.0";
-const dockerClient =
-  "docker run --rm --network tcp-demo \\\n" +
-  '  --mount "type=bind,src=$PWD,dst=/lesson,readonly" -w /lesson python:3.12-slim \\\n' +
-  "  python client.py hello.txt --host tcp-demo-server";
+
+const image = "python:3.12-slim";
+const network = "tcp-demo";
+const server = "tcp-demo-server";
+const shells = [
+  {
+    label: "Bash on macOS or Linux",
+    fixture: "printf %s HELLO > hello.txt",
+    folder: "$PWD",
+    inspect: "cat received-file.bin",
+  },
+  {
+    label: "PowerShell on Windows",
+    fixture:
+      "Set-Content -Path hello.txt -Value 'HELLO' -NoNewline -Encoding ascii",
+    folder: "$($PWD.Path)",
+    inspect: "Get-Content -Raw received-file.bin",
+  },
+];
 ---
 
 <DemoLessonLayout
   title="Connect two Docker containers"
-  description="Send the same sample from a client container to a server container by name."
+  description="Start a TCP server and client on the same Docker network. Python runs inside the containers."
   downloads
   next={{
     path: "tutorials/tcp-demo/client-dashboard/",
@@ -22,68 +31,118 @@ const dockerClient =
   }}
 >
   <section class="lab-section" aria-labelledby="docker-setup">
-    <div class="section-heading">
-      <h2 id="docker-setup">Run both containers</h2>
-      <p>
-        Start Docker first. Use a terminal that supports Bash-style quoting and
-        save the two downloads in a dedicated demo folder.
-      </p>
-    </div>
-    <p>
-      In the folder with both scripts, pull the image before the demo. This
-      exercise creates a dedicated Docker network. Rename any existing
-      <code>received-file.bin</code> in the folder before starting.
-    </p>
-    <pre class="lab-code"><code>{createFile + "\ndocker pull python:3.12-slim\ndocker network create tcp-demo"}</code></pre>
-    <p>Start the server container in one terminal.</p>
-    <pre
-      class="lab-code"
-      tabindex="0"
-      aria-label="Docker server command"
-    ><code>{dockerServer}</code></pre>
-    <p>
-      In the second terminal, send the file to the server container by name.
-    </p>
-    <pre
-      class="lab-code"
-      tabindex="0"
-      aria-label="Docker client command"
-    ><code>{dockerClient}</code></pre>
-    <p>
-      The received file appears in your working folder. Both containers share
-      the Docker network, so they can talk without publishing a host port. To
-      reach the server from the host, publish its port to loopback with{" "}
-      <code>-p 127.0.0.1:5001:5001</code> before the image name in the server
-      command. The server container exits after one transfer. When finished, run
-      <code>docker network rm tcp-demo</code>.
-      <a href="https://docs.docker.com/engine/network/drivers/bridge/">
-        Docker bridge networking
-      </a>
-    </p>
-
+    <h2 id="docker-setup">Check Docker and prepare a folder</h2>
+    <ol class="lab-steps">
+      <li>
+        <a href="https://docs.docker.com/get-docker/">
+          Install Docker for your operating system
+        </a>
+        . Start Docker Desktop or the Docker Engine service. Run{" "}
+        <code>docker version</code> in your usual terminal. You should see both
+        Client and Server details. If the server is unavailable, check that
+        Docker is running and that your account can access it.
+      </li>
+      <li>
+        Save both downloaded Python scripts in one fresh folder. Open two
+        terminals in that folder so both Docker commands mount the same files.
+        Rename any old <code>received-file.bin</code> before trying again.
+      </li>
+      <li>
+        Choose the instructions for your shell below. All commands are typed on
+        the host. The commands after the image name run inside the containers.
+      </li>
+    </ol>
+    {shells.map(({ label, fixture, folder, inspect }) => (
+      <details>
+        <summary>{label}</summary>
+        <p>
+          Create a five-byte file and the shared network in the first terminal.
+          Pull the image while online.
+        </p>
+        <pre
+          class="lab-code"
+          tabindex="0"
+        ><code>{fixture + "\ndocker pull " + image + "\ndocker network create " + network}</code></pre>
+        <p>
+          Start the server in the first terminal, then wait for{" "}
+          <code>Waiting on 0.0.0.0:5001</code>.
+        </p>
+        <pre
+          class="lab-code"
+          tabindex="0"
+        ><code>{'docker run --rm --name ' + server + ' --network ' + network + ' --mount "type=bind,src=' + folder + ',dst=/lesson" -w /lesson ' + image + ' python -u server.py --host 0.0.0.0'}</code></pre>
+        <p>Run the client from the second terminal.</p>
+        <pre
+          class="lab-code"
+          tabindex="0"
+        ><code>{'docker run --rm --network ' + network + ' --mount "type=bind,src=' + folder + ',dst=/lesson,readonly" -w /lesson ' + image + ' python client.py hello.txt --host ' + server}</code></pre>
+        <p>
+          The client prints <code>OK. The server saved 5 bytes.</code> Inspect
+          the saved copy on the host. You should see <code>HELLO</code>.
+        </p>
+        <pre class="lab-code" tabindex="0"><code>{inspect}</code></pre>
+      </details>
+    ))}
+  </section>
+  <section class="lab-section" aria-labelledby="docker-network">
+    <h2 id="docker-network">Explain the path and clean up</h2>
+    <ul class="lab-steps">
+      <li>
+        <strong>Image and container.</strong> The image bundles Python. Each run
+        starts a separate container from that image.
+      </li>
+      <li>
+        <strong>Bind mount.</strong> Both processes see your host folder at{" "}
+        <code>/lesson</code>. The client reads it. The server can write the
+        received file there.
+      </li>
+      <li>
+        <strong>Bridge and name.</strong> The shared Docker network lets the
+        client resolve <code>tcp-demo-server</code>. The client’s localhost
+        refers to the client container itself. The server listens on its
+        reachable container interfaces.
+      </li>
+      <li>
+        <strong>Optional host access.</strong> If you run the client on the
+        host, add <code>-p 127.0.0.1:5001:5001</code> before the image name in
+        the server command and connect to host port 5001. The two-container
+        exercise uses the bridge and needs no published port.
+      </li>
+      <li>
+        <strong>Cleanup.</strong> The server exits after one transfer and both
+        containers use <code>--rm</code>. If you stopped before sending, run{" "}
+        <code>docker stop tcp-demo-server</code> while the server is still
+        running. Then remove the network with{" "}
+        <code>docker network rm tcp-demo</code>.
+      </li>
+    </ul>
     <details>
-      <summary>Read the Docker command</summary>
+      <summary>Diagnose a failed run</summary>
       <ul class="lab-steps">
         <li>
-          <code>--network tcp-demo</code> puts both containers on a bridge where
-          the client can resolve <code>tcp-demo-server</code> by name.
+          <strong>Mount path error.</strong> Check that your terminal is in the
+          folder containing both scripts, and keep the mount argument quoted.
         </li>
         <li>
-          <code>--host 0.0.0.0</code> makes the Python server listen on the
-          container's network interfaces. Loopback in a container only reaches
-          that same container.
+          <strong>Name lookup or connection error.</strong> Check that both
+          commands use <code>tcp-demo</code> and the server is still listening.
+          It stops after each successful transfer.
         </li>
         <li>
-          <code>--mount</code> lets the container see your demo folder. The
-          client mounts it read-only. The server writes the received file there
-          so you can inspect it after the container exits.
+          <strong>Save error.</strong> Check the server terminal, the mount’s
+          write permissions and whether <code>received-file.bin</code> already
+          exists.
         </li>
       </ul>
     </details>
     <p>
-      <strong>Check your work.</strong> Wait for the server to listen before
-      running the client. Check its OK reply and find{" "}
-      <code>received-file.bin</code> on the host.
+      <a href="https://docs.docker.com/engine/network/drivers/bridge/">
+        Docker bridge networking
+      </a>{" "}
+      ·{" "}
+      <a href="https://docs.docker.com/engine/storage/bind-mounts/">
+        Docker bind mounts
+      </a>
     </p>
   </section>
 </DemoLessonLayout>
