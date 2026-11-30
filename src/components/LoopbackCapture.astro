@@ -14,6 +14,39 @@ const { protocol, port } = Astro.props;
       ready before starting the capture.
     </p>
   </div>
+  <details>
+    <summary>Install Wireshark and check your capture access</summary>
+    <p>
+      Get Wireshark from the{" "}
+      <a href="https://www.wireshark.org/download.html">
+        official download page
+      </a>{" "}
+      or your Linux distribution. Open the lab’s sample capture first. If you
+      can read the sample but cannot capture, check access to the interface.
+    </p>
+    <ul class="lab-steps">
+      <li>
+        <strong>Windows.</strong> Install Npcap with Wireshark. In the interface
+        list, look for the adapter for loopback traffic capture. If the
+        installer restricts captures to administrators, follow your machine’s
+        approved permission setup.
+      </li>
+      <li>
+        <strong>macOS.</strong> Install Wireshark and the{" "}
+        <code>Install ChmodBPF.pkg</code> helper included in the disk image.
+        Then reopen Wireshark and look for <code>lo0</code>.{" "}
+        <a href="https://www.wireshark.org/docs/wsug_html_chunked/ChBuildInstallOSXInstall.html">
+          macOS installation guide
+        </a>
+      </li>
+      <li>
+        <strong>Linux.</strong> Install Wireshark using the distribution’s
+        packages. Follow its guidance for granting your account capture access,
+        then look for <code>lo</code>. If your group membership changed, sign
+        out and back in before retrying.
+      </li>
+    </ul>
+  </details>
   <ol class="lab-steps">
     <li>
       <strong>Select the loopback interface.</strong> In Capture → Options, look
@@ -36,6 +69,30 @@ const { protocol, port } = Astro.props;
       <code>.pcapng</code>.
     </li>
   </ol>
+  <div class="note">
+    <h3>Verify what you captured</h3>
+    {protocol === "tcp" ? (
+      <p>
+        Look for SYN, SYN+ACK, and ACK. If the capture began before the client
+        connected, the first SYN identifies the client and the destination port
+        identifies the server. Find a later row with TCP payload and compare its
+        direction with the server reply.
+      </p>
+    ) : (
+      <p>
+        With the UDP practice script on port 5002, first verify PING from client
+        to server, then PONG in the reverse direction and BYE to the server.
+        Compare the UDP Length and payload. The receiver’s terminal confirms it
+        got BYE even though the program sends no reply.
+      </p>
+    )}
+    <p>
+      If the packet list is empty, confirm the program completed, clear the
+      display filter, and check interface selection. A restrictive capture
+      filter affects what was recorded, so repeat the run without it when
+      needed. Use the saved sample if the machine cannot capture live traffic.
+    </p>
+  </div>
   <div class="note">
     <h3>Capture filter or display filter?</h3>
     <p>
