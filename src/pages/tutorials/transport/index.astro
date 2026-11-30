@@ -9,14 +9,14 @@ const lessons = [
     "Read a datagram's ports, length, and payload, then decide what silence tells you.",
   ],
   [
-    "tcp",
-    "TCP: Follow a stream of bytes",
-    "Trace a connection and predict which byte the receiver expects next.",
-  ],
-  [
     "reliable-delivery",
     "Reliable delivery: Recover a missing chunk",
     "Compare recovery protocols and replay what happens when an ACK is lost.",
+  ],
+  [
+    "tcp",
+    "TCP: Follow a stream of bytes",
+    "Trace a connection and predict which byte the receiver expects next.",
   ],
   [
     "reassembly",
@@ -36,8 +36,15 @@ const lessons = [
       Study the <span>Transport Layer</span>
     </h1>
     <p>
-      Start with a datagram, follow a TCP connection, then use what you learn to
-      recover and reassemble a file over UDP.
+      Follow a UDP datagram and learn how to recover a missing chunk. Then trace
+      TCP’s reliable byte stream and apply what you learned to file reassembly.
+    </p>
+    <p>
+      New to the transport layer? Start with
+      <a href={home + "tutorials/reading-path/transport-services/"}>
+        transport services and ports
+      </a>
+      .
     </p>
   </div>
   <section class="lab-section" aria-labelledby="transport-lessons">
