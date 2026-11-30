@@ -75,6 +75,9 @@ const pythonLesson = `${home}labs/tcp-file-transfer/`;
         Learn how TCP keeps bytes in order, how applications work around UDP
         loss, and how to see both in a capture.
       </p>
+      <p>
+        <a href="#network-path">Start with IP addresses, ports, and sockets</a>
+      </p>
       <nav class="course-grid" aria-label="What to learn">
         <a class="course-tile" href="#tcp">
           <strong>TCP</strong>
@@ -97,6 +100,62 @@ const pythonLesson = `${home}labs/tcp-file-transfer/`;
           <span>Rehearse a transfer, then try a hotspot or Docker</span>
         </a>
       </nav>
+    </div>
+  </section>
+
+  <section
+    class="wrap course-chapter"
+    id="network-path"
+    aria-labelledby="network-path-heading"
+    tabindex="-1"
+  >
+    <div class="section-heading">
+      <h2 id="network-path-heading">From a socket to a packet</h2>
+      <p>
+        Start with the endpoints. In the teaching TCP capture, both programs use
+        the loopback address <code>127.0.0.1</code>. The client sends from port
+        40000 to the server on port 5001.
+      </p>
+    </div>
+    <ul class="lab-steps">
+      <li>
+        <strong>IP address.</strong> Identifies where to send the packet.
+        Loopback sends it back to the same machine.
+      </li>
+      <li>
+        <strong>Port.</strong> Helps the operating system deliver transport data
+        to the right endpoint. The client and server use different ports in this
+        example.
+      </li>
+      <li>
+        <strong>Socket.</strong> The program’s interface for binding to an
+        address, connecting or sending, and reading received data.
+      </li>
+    </ul>
+    <KnowledgeCheck
+      id="check-endpoints"
+      question="The client sends SYN from port 40000 to server port 5001. What do you expect on a successful reply?"
+      choices={[
+        {
+          label: "SYN+ACK from 5001 to 40000",
+          correct: true,
+          feedback:
+            "The server acknowledges the client's SYN and sends its own. The source and destination ports swap.",
+        },
+        {
+          label: "ACK from 40000 to 5001",
+          feedback:
+            "The next packet comes from the server. It sends SYN+ACK before the client sends the final ACK.",
+        },
+      ]}
+    />
+    <div class="intro-links">
+      <a class="button primary" href="#tcp">
+        Follow the TCP handshake
+      </a>
+      <a class="button" href="#udp">
+        Compare UDP datagrams
+      </a>
     </div>
   </section>
 
@@ -228,9 +287,9 @@ const pythonLesson = `${home}labs/tcp-file-transfer/`;
     <div class="lesson" id="udp-recovery">
       <h3>Recover a missing UDP chunk</h3>
       <p>
-        Illustration of the coursework’s{" "}
-        <a href="#selective-repeat">Selective Repeat</a> design. The file
-        transfer program confirms individual chunks and uses a{" "}
+        This example uses <a href="#selective-repeat">Selective Repeat</a>, one
+        of the schemes allowed by the assignment. [PDF p. 4] The file transfer
+        program confirms individual chunks and uses a{" "}
         <a href="#timeout">timeout</a> to retry a missing chunk.
       </p>
       <p>
@@ -280,10 +339,10 @@ const pythonLesson = `${home}labs/tcp-file-transfer/`;
     <div class="lesson-next">
       <div>
         <h3>Next activity · Wireshark lab</h3>
-        <p>Find the handshake, data, and acknowledgements in a capture.</p>
+        <p>Identify UDP ports and message boundaries in a capture.</p>
       </div>
-      <a class="button primary" href={captureLesson}>
-        Open the Wireshark lab
+      <a class="button primary" href={home + "labs/wireshark/udp/"}>
+        Open the UDP Wireshark lab
       </a>
     </div>
   </section>
