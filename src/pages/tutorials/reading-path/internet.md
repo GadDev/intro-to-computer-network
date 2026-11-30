@@ -3,6 +3,7 @@ layout: "../../../layouts/StudyGuideLayout.astro"
 title: "From your laptop to a server"
 description: "Follow a request across the Internet and see what hosts, links, routers, and protocols each do."
 collection: "reading-path"
+chapter: 1
 nextPath: "tutorials/reading-path/delay-loss-throughput/"
 nextLabel: "Next · Delay, loss, and throughput"
 ---

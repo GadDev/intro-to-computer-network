@@ -3,6 +3,7 @@ layout: "../../../layouts/StudyGuideLayout.astro"
 title: "How two programs find each other"
 description: "Use addresses, ports, processes, and sockets to explain who sends what in a client/server exchange."
 collection: "reading-path"
+chapter: 2
 nextPath: "tutorials/reading-path/python-sockets/"
 nextLabel: "Next · Try Python sockets"
 ---

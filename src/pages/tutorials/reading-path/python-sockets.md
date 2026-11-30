@@ -3,6 +3,7 @@ layout: "../../../layouts/StudyGuideLayout.astro"
 title: "Send and receive with Python sockets"
 description: "Run two public examples on loopback and compare what Python does for UDP and TCP."
 collection: "reading-path"
+chapter: 2
 nextPath: "tutorials/reading-path/transport-services/"
 nextLabel: "Next · Transport services and ports"
 ---

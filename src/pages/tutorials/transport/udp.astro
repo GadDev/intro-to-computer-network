@@ -10,6 +10,7 @@ const home = import.meta.env.BASE_URL.replace(/\/?$/, "/");
     description:
       "Follow a file chunk from a socket into a datagram, then inspect a saved exchange in Wireshark.",
     collection: "transport",
+    chapter: 3,
     nextPath: "tutorials/transport/reliable-delivery/",
     nextLabel: "Next · Recover a missing chunk",
   }}
@@ -42,22 +43,20 @@ const home = import.meta.env.BASE_URL.replace(/\/?$/, "/");
     </ol>
   </section>
   <section class="lab-section" aria-labelledby="udp-capture">
-    <h2 id="udp-capture">Try it in Wireshark</h2>
+    <h2 id="udp-capture">Read a UDP capture</h2>
     <p>
-      Open the{" "}
-      <a href={home + "labs/wireshark/udp/#udp-frames"}>
-        UDP sample and frame guide
-      </a>
-      . This three-message exchange sends plain text. The file-chunk example
-      above includes an application header.
+      The sample exchange sends three plain-text messages. You can read the
+      first frame in the browser or open the same sample in Wireshark.
     </p>
+    <div class="intro-links">
+      <a class="button" href={home + "labs/wireshark/udp/#first-frame"}>
+        Read one UDP frame in the Wireshark lab
+      </a>
+    </div>
     <ol class="lab-steps">
       <li>
-        Apply <code>udp.port == 5002</code>. Select the first row and expand{" "}
-        <strong>User Datagram Protocol</strong>. Verify source port{" "}
-        <code>40001</code>, destination port <code>5002</code>, and Length{" "}
-        <code>12</code>. Subtract eight header bytes and find the four payload
-        bytes <code>PING</code>.
+        Start with <code>PING</code> in frame 1. Identify the port the client
+        sent from and the port it sent to.
       </li>
       <li>
         Find <code>PONG</code> and check the reversed ports. The reply was

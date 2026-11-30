@@ -16,6 +16,7 @@ const course = page === "course" ? "" : home;
 const lab = `${home}labs/wireshark/`;
 const currentPath = Astro.url.pathname.replace(/\/?$/, "/");
 const demo = home + "tutorials/tcp-demo/";
+const readingPath = home + "tutorials/reading-path/";
 const year = new Date().getFullYear().toString();
 ---
 
@@ -101,6 +102,12 @@ const year = new Date().getFullYear().toString();
           </button>
         </div>
         <nav aria-label="Course">
+          <a
+            href={readingPath}
+            aria-current={currentPath === readingPath ? "page" : undefined}
+          >
+            Chapters 1–4
+          </a>
           <a href={`${course}#tcp`}>TCP</a>
           <a href={`${course}#udp`}>UDP</a>
           <a
@@ -153,7 +160,7 @@ const year = new Date().getFullYear().toString();
         <a href={`${course}#glossary`}>Glossary</a>
         <a href={demo}>Demo tutorials</a>
         <a href={home + "tutorials/first-program/"}>First programs</a>
-        <a href={home + "tutorials/reading-path/"}>Textbook reading path</a>
+        <a href={readingPath}>Textbook reading path</a>
       </nav>
       <nav aria-label="Protocol references">
         <a href="https://www.rfc-editor.org/rfc/rfc9293.html">

@@ -3,6 +3,7 @@ layout: "../../../layouts/StudyGuideLayout.astro"
 title: "What each network layer adds"
 description: "Follow a four-byte message through the layers and match the headers to a Wireshark capture."
 collection: "reading-path"
+chapter: 1
 nextPath: "tutorials/reading-path/network-applications/"
 nextLabel: "Next · Applications and sockets"
 ---

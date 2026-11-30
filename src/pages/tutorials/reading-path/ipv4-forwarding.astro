@@ -1,0 +1,93 @@
+---
+import KnowledgeCheck from "../../../components/KnowledgeCheck.astro";
+import StudyGuideLayout from "../../../layouts/StudyGuideLayout.astro";
+
+const routes = [
+  { prefix: "10.0.0.0/16", nextHop: "Regional router", mtu: 1280 },
+  { prefix: "10.0.2.0/24", nextHop: "Campus router", mtu: 1500 },
+  { prefix: "0.0.0.0/0", nextHop: "Internet gateway", mtu: 1400 },
+];
+---
+
+<StudyGuideLayout
+  frontmatter={{
+    title: "Choose the next hop for an IPv4 packet",
+    description:
+      "Read a small forwarding table and find the packet-size limit on the selected path.",
+    collection: "reading-path",
+    chapter: 4,
+    nextPath: "tutorials/reading-path/mtu-fragmentation/#do-the-byte-budget",
+    nextLabel: "Next · Calculate the UDP file chunk size",
+  }}
+>
+  <section class="lab-section" aria-labelledby="forwarding-table">
+    <h2 id="forwarding-table">Match a destination to a route</h2>
+    <p>
+      A router uses the packet’s destination IP address to select a next hop,
+      the next device that will receive the packet. A prefix such as
+      <code>10.0.2.0/24</code> matches addresses with the same first 24 bits.
+      For this prefix, that means the first three numbers are
+      <code>10.0.2</code>. When several entries match, use the one with the
+      longest prefix.
+    </p>
+    <table class="forwarding-routes">
+      <caption>Practice routes and their assumed path MTUs</caption>
+      <thead>
+        <tr>
+          <th scope="col">Destination prefix</th>
+          <th scope="col">Next hop</th>
+          <th scope="col">Path MTU</th>
+        </tr>
+      </thead>
+      <tbody>
+        {routes.map(({ prefix, nextHop, mtu }) => (
+          <tr>
+            <th scope="row">
+              <code>{prefix}</code>
+            </th>
+            <td>{nextHop}</td>
+            <td>{mtu.toLocaleString("en-US")} bytes</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p>
+      The path MTU is the largest IP packet that fits every link along a path.
+      For this exercise, it’s given alongside each route.
+    </p>
+    <KnowledgeCheck
+      id="check-forwarding-route"
+      question="The destination is 10.0.2.7. Which next hop and path MTU would you use?"
+      choices={[
+        {
+          label: "Regional router · 1,280 bytes",
+          feedback:
+            "The /16 matches 10.0, but a longer matching prefix also includes the third number.",
+        },
+        {
+          label: "Campus router · 1,500 bytes",
+          correct: true,
+          feedback:
+            "The /24 matches 10.0.2 and is more specific than the /16 and default routes. Take 1,500 bytes into the next lesson and subtract the IPv4, UDP, and application headers.",
+        },
+        {
+          label: "Internet gateway · 1,400 bytes",
+          feedback:
+            "The /0 default matches every address. Use it when there’s no longer matching prefix.",
+        },
+      ]}
+    />
+  </section>
+  <p>Reading · Kurose and Ross, 9th ed., §§4.1.1 and 4.2.1.</p>
+</StudyGuideLayout>
+
+<style>
+  .forwarding-routes {
+    table-layout: auto;
+  }
+
+  .forwarding-routes th,
+  .forwarding-routes td {
+    overflow-wrap: anywhere;
+  }
+</style>

@@ -13,6 +13,7 @@ const home = import.meta.env.BASE_URL.replace(/\/?$/, "/");
     description:
       "Trace connection setup, read sequence and acknowledgment numbers, and separate TCP delivery from file verification.",
     collection: "transport",
+    chapter: 3,
     nextPath: "tutorials/reading-path/congestion-control/",
     nextLabel: "Next · See how TCP responds to congestion",
   }}
@@ -27,10 +28,13 @@ const home = import.meta.env.BASE_URL.replace(/\/?$/, "/");
       </li>
       <li>
         <strong>Send.</strong> In the{" "}
-        <a href={home + "labs/wireshark/#frame-guide"}>TCP sample capture</a>,
-        the client begins its five-byte <code>HELLO</code> at relative sequence
-        1. Those bytes occupy positions 1 through 5. An ACK means the receiver
-        is asking for the next byte at the end of its contiguous received range.
+        <a href={home + "labs/wireshark/#first-frame"}>
+          first TCP sample frame
+        </a>
+        , the client begins its five-byte <code>HELLO</code> at relative
+        sequence 1. Those bytes occupy positions 1 through 5. An ACK means the
+        receiver is asking for the next byte at the end of its contiguous
+        received range.
       </li>
       <li>
         <strong>Close.</strong> A FIN finishes one sending direction. The other
@@ -107,4 +111,9 @@ const home = import.meta.env.BASE_URL.replace(/\/?$/, "/");
       Run the public TCP lab
     </a>
   </p>
+  <div class="intro-links">
+    <a class="button" href={home + "labs/wireshark/#first-frame"}>
+      Read one TCP frame in the Wireshark lab
+    </a>
+  </div>
 </StudyGuideLayout>

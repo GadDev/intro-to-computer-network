@@ -3,8 +3,9 @@ layout: "../../../layouts/StudyGuideLayout.astro"
 title: "Why TCP slows down on a busy path"
 description: "Follow a queue as it fills and distinguish congestion control, flow control, and UDP pacing."
 collection: "reading-path"
-nextPath: "tutorials/reading-path/mtu-fragmentation/"
-nextLabel: "Next · MTU and fragmentation"
+chapter: 3
+nextPath: "tutorials/reading-path/ipv4-forwarding/"
+nextLabel: "Next · Choose the router’s next hop"
 ---
 
 ## Picture a queue with an exit
