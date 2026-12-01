@@ -1,0 +1,140 @@
+---
+const capacity = 2;
+---
+
+<section class="learning-island" aria-labelledby="queue-practice">
+  <h2 id="queue-practice" tabindex="-1">
+    Try the router queue
+  </h2>
+  <p>
+    The router is sending packet 1. Its outgoing queue has room for {capacity}
+    more packets to wait. Predict what happens to the next three arrivals if
+    packet 1 keeps the link busy. Then finish a transmission and try again.
+  </p>
+  <router-queue-practice data-capacity={capacity}>
+    <div data-simulation hidden>
+      <dl>
+        <div>
+          <dt>Sending on the outgoing link</dt>
+          <dd data-sending>Packet 1</dd>
+        </div>
+        <div>
+          <dt>Waiting at the router</dt>
+          <dd data-waiting>None (0 of {capacity} slots)</dd>
+        </div>
+      </dl>
+      <div class="island-controls">
+        <button type="button" class="primary" data-arrival>
+          Send next packet
+        </button>
+        <button type="button" data-finish>
+          Finish current transmission
+        </button>
+        <button type="button" data-reset>
+          Reset queue
+        </button>
+      </div>
+      <p class="island-status" role="status" data-result></p>
+    </div>
+  </router-queue-practice>
+  <details>
+    <summary>Check your explanation</summary>
+    <p>
+      Packets 2 and 3 wait at the router. Packet 4 is dropped when it arrives at
+      the full queue. Once packet 1 finishes, packet 2 starts sending and opens
+      a waiting slot. A new arrival can use that slot. Waiting adds queueing
+      delay. Dropping discards the packet at the router.
+    </p>
+  </details>
+</section>
+
+<script>
+  class RouterQueuePractice extends HTMLElement {
+    connectedCallback() {
+      const capacity = Number(this.dataset.capacity);
+      const simulation = this.querySelector<HTMLElement>("[data-simulation]")!;
+      const sendingView = this.querySelector<HTMLElement>("[data-sending]")!;
+      const waitingView = this.querySelector<HTMLElement>("[data-waiting]")!;
+      const result = this.querySelector<HTMLElement>("[data-result]")!;
+
+      let sending: number | null = 1;
+      let nextPacket = 2;
+      const waiting: number[] = [];
+
+      function update(message: string) {
+        sendingView.textContent =
+          sending === null ? "Idle" : `Packet ${sending}`;
+        const packets = waiting.map((packet) => `Packet ${packet}`).join(", ");
+        waitingView.textContent = `${packets || "None"} (${waiting.length} of ${capacity} slots)`;
+        result.textContent = message;
+      }
+
+      this.querySelector("[data-arrival]")!.addEventListener("click", () => {
+        const packet = nextPacket++;
+        if (sending === null) {
+          sending = packet;
+          update(`Packet ${packet} starts sending on the idle link.`);
+        } else if (waiting.length < capacity) {
+          waiting.push(packet);
+          update(
+            `Packet ${packet} waits at the router. Packet ${sending} is still sending.`,
+          );
+        } else {
+          update(
+            `Packet ${packet} is dropped at the router. The outgoing queue is full.`,
+          );
+        }
+      });
+
+      this.querySelector("[data-finish]")!.addEventListener("click", () => {
+        if (sending === null) {
+          update("The link is idle. Send a packet to start a transmission.");
+          return;
+        }
+        const finished = sending;
+        sending = waiting.shift() ?? null;
+        update(
+          sending === null
+            ? `Packet ${finished} finished sending. The link is idle.`
+            : `Packet ${finished} finished sending. Packet ${sending} starts next, freeing a slot in the queue.`,
+        );
+      });
+
+      this.querySelector("[data-reset]")!.addEventListener("click", () => {
+        sending = 1;
+        nextPacket = 2;
+        waiting.length = 0;
+        update("Queue reset. Packet 1 is sending.");
+      });
+
+      simulation.hidden = false;
+    }
+  }
+
+  customElements.define("router-queue-practice", RouterQueuePractice);
+</script>
+
+<style>
+  h2 {
+    margin-top: 0;
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: 0.75rem;
+  }
+
+  dl div {
+    border: 1px solid var(--edge);
+    padding: 0.55rem 0.75rem;
+  }
+
+  dt {
+    font-weight: 700;
+  }
+
+  dd {
+    margin: 0;
+  }
+</style>

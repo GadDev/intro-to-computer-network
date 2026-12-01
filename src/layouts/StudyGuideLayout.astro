@@ -1,4 +1,6 @@
 ---
+import RouterQueuePractice from "../components/RouterQueuePractice.astro";
+import TcpPortPractice from "../components/TcpPortPractice.astro";
 import CourseLayout from "./CourseLayout.astro";
 
 interface Props {
@@ -9,10 +11,18 @@ interface Props {
     nextLabel: string;
     collection?: "first-program" | "reading-path" | "transport";
     chapter?: 1 | 2 | 3 | 4;
+    practice?: "router-queue" | "tcp-port";
   };
 }
-const { title, description, nextPath, nextLabel, collection, chapter } =
-  Astro.props.frontmatter;
+const {
+  title,
+  description,
+  nextPath,
+  nextLabel,
+  collection,
+  chapter,
+  practice,
+} = Astro.props.frontmatter;
 const home = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const collections = {
   "first-program": {
@@ -49,6 +59,8 @@ const chapterPath =
   </div>
   <article class="study-guide">
     <slot />
+    {practice === "router-queue" && <RouterQueuePractice />}
+    {practice === "tcp-port" && <TcpPortPractice />}
   </article>
   <div class="lesson-next">
     <a class="button primary" href={home + nextPath}>

@@ -4,6 +4,7 @@ title: "Delay, loss, and throughput"
 description: "Tell the difference between a slow packet, a dropped packet, and a slow file transfer."
 collection: "reading-path"
 chapter: 1
+practice: "router-queue"
 nextPath: "tutorials/reading-path/protocol-layers/"
 nextLabel: "Next · Protocol layers"
 ---
@@ -18,6 +19,8 @@ nextLabel: "Next · Protocol layers"
 | Propagation   | The signal travels across the link.                  |
 
 On a 10 Mbit/s link, putting a 1,000-byte packet on the wire takes 8,000 ÷ 10,000,000 seconds, or **0.8 ms**. That is transmission time. If the link's propagation time is 3 ms and the queue holds the packet for 2 ms, those three terms total **5.8 ms** before any processing delay is counted. If the queue fills up and drops a new arrival, the result is **loss**.
+
+[Try the router queue](#queue-practice) to see when waiting becomes loss.
 
 ## Find the bottleneck
 

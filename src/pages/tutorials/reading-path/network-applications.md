@@ -4,6 +4,7 @@ title: "How two programs find each other"
 description: "Use addresses, ports, processes, and sockets to explain who sends what in a client/server exchange."
 collection: "reading-path"
 chapter: 2
+practice: "tcp-port"
 nextPath: "tutorials/reading-path/python-sockets/"
 nextLabel: "Next · Try Python sockets"
 ---
@@ -13,6 +14,8 @@ nextLabel: "Next · Try Python sockets"
 A **process** is a running program. A **client** usually starts an exchange. A **server** waits for exchanges at a known address and port. Both programs use **sockets**, operating-system interfaces for sending and receiving data. A socket gives a program a local handle for I/O. A **port** is a number in the transport header that helps the receiving system choose where to deliver the data.
 
 Consider a client connecting to a TCP server at `127.0.0.1:5001`. The IP address `127.0.0.1` is **loopback**, which refers to the computer running the client. Port `5001` tells TCP which service the client wants on that computer. The client normally gets a short-lived local port chosen by the operating system. That port gives the server a destination for its replies.
+
+[Fix a client’s destination port](#port-practice) to see what happens when the host is right and the port is wrong.
 
 | What the application needs                                | What to consider                                                                                                                      |
 | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
